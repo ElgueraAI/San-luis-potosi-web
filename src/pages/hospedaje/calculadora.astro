@@ -1,0 +1,227 @@
+---
+import { href } from '@/i18n/routes';
+---
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Presupuesto - San Luis Potosí</title>
+<style is:inline>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f6fc; margin: 0; padding: 20px; color: #1f1f24; }
+  .contenedor { max-width: 960px; margin: auto; background: #ffffff; padding: 22px; border-radius: 16px; box-shadow: 0 6px 22px rgba(74, 20, 140, 0.08); }
+  .banner { background: linear-gradient(90deg, #5816a8, #7820c9); color: #ffffff; padding: 20px 24px; border-radius: 14px; margin-bottom: 20px; }
+  .banner h1 { margin: 0 0 6px 0; font-size: 24px; }
+  .banner p { margin: 0; font-size: 14px; opacity: 0.95; }
+  .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: end; margin-bottom: 18px; }
+  .campo label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+  .campo input, .campo select { width: 100%; padding: 10px 12px; border: 1px solid #d4d4dc; border-radius: 8px; font-size: 15px; box-sizing: border-box; background: #fff; }
+  .btn-calc { background: #6a1b9a; color: #fff; border: none; border-radius: 8px; padding: 11px 16px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
+  .btn-calc:hover { background: #4a148c; }
+  .resumen { font-size: 15px; margin: 14px 0 22px 0; }
+  .sec-titulo { font-size: 20px; font-weight: 700; color: #5816a8; border-bottom: 2px solid #e6d6f7; padding-bottom: 8px; margin: 24px 0 14px 0; }
+  .tarjeta { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #f9f9fb; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; border-left: 5px solid #2e7d32; }
+  .tarjeta.medio { border-left-color: #d98200; }
+  .tarjeta.no { border-left-color: #c62828; }
+  .titulo-op { font-weight: 700; font-size: 16px; }
+  .meta-op { font-weight: 400; color: #555; font-size: 14px; }
+  .precio-op { margin-top: 4px; font-size: 15px; }
+  .badge { padding: 4px 10px; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .badge.si { background: #2e7d32; }
+  .badge.medio { background: #d98200; }
+  .badge.no { background: #c62828; }
+  .alcance { color: #4b4654; font-size: 14px; }
+  @media (max-width: 480px) {
+    .tarjeta { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<main class="contenedor">
+  <div class="banner">
+    <h1>🧮 Calculadora de Presupuesto - San Luis Potosí</h1>
+    <p>Calcula opciones de hoteles, restaurantes y actividades según tu presupuesto y región.</p>
+  </div>
+
+  <p><a href={href('lodging')}>← Volver a Hospedaje</a></p>
+  <p class="alcance">[SIN_DATOS] El archivo original no indica la fuente ni la fecha de los precios. Los importes son orientativos y están expresados en MXN.</p>
+  <p class="alcance">Se estima cada opción por separado al multiplicar su precio por el número de personas. [HIPÓTESIS] Hasta el 60 % del presupuesto se considera «Sí te alcanza». Por encima del 60 % y hasta el total se considera «Te alcanza más o menos».</p>
+  <div class="controles">
+    <div class="campo">
+      <label for="personas">👥 Número de personas</label>
+      <input type="number" id="personas" value="10" min="1" onchange="calcular()">
+    </div>
+    <div class="campo">
+      <label for="presupuesto">💵 Presupuesto total (MXN)</label>
+      <input type="number" id="presupuesto" value="10000" min="0" step="100" onchange="calcular()">
+    </div>
+    <div class="campo">
+      <label for="region">📍 Región de SLP</label>
+      <select id="region" onchange="calcular()">
+        <option value="Todas">Todas las regiones</option>
+        <option value="Centro">Centro</option>
+        <option value="Huasteca">Huasteca</option>
+        <option value="Media">Media</option>
+        <option value="Altiplano">Altiplano</option>
+      </select>
+    </div>
+    <div class="campo">
+      <button type="button" class="btn-calc" onclick="calcular()">Calcular opciones</button>
+    </div>
+  </div>
+
+  <div id="resumen" class="resumen" role="status"></div>
+  <div id="salida"></div>
+</main>
+
+<script is:inline>
+const HOTELES = [
+  {"nombre":"Campamento Media Luna","region":"Media","municipio":"Rioverde","precio":220},
+  {"nombre":"Campamento Puente de Dios","region":"Huasteca","municipio":"Tamasopo","precio":250},
+  {"nombre":"Hostal San Luis Rey","region":"Centro","municipio":"San Luis Potosí","precio":260},
+  {"nombre":"Hostal Casa Mexicana","region":"Centro","municipio":"San Luis Potosí","precio":290},
+  {"nombre":"Hotel Villa de la Paz","region":"Altiplano","municipio":"Villa de la Paz","precio":320},
+  {"nombre":"Hotel Cárdenas Plaza","region":"Media","municipio":"Cárdenas","precio":330},
+  {"nombre":"Posada El Cafetal","region":"Huasteca","municipio":"Xilitla","precio":340},
+  {"nombre":"Posada El Refugio","region":"Media","municipio":"Cd. Fernández","precio":340},
+  {"nombre":"Hotel El Mezquite","region":"Altiplano","municipio":"Matehuala","precio":340},
+  {"nombre":"Hotel Santa Fe","region":"Media","municipio":"Cerritos","precio":350},
+  {"nombre":"Posada San Pedro","region":"Altiplano","municipio":"Charcas","precio":350},
+  {"nombre":"Posada Jardín Huasteco","region":"Huasteca","municipio":"Aquismón","precio":360},
+  {"nombre":"Hotel Plaza Rioverde","region":"Media","municipio":"Rioverde","precio":360},
+  {"nombre":"Posada Santa María","region":"Centro","municipio":"Santa María del Río","precio":370},
+  {"nombre":"Hostal La Estación","region":"Altiplano","municipio":"Real de Catorce","precio":370},
+  {"nombre":"Hotel Aldea Huasteca","region":"Huasteca","municipio":"Ciudad Valles","precio":380},
+  {"nombre":"Hotel Plaza Matamoros","region":"Centro","municipio":"San Luis Potosí","precio":390},
+  {"nombre":"Hotel Oasis Matehuala","region":"Altiplano","municipio":"Matehuala","precio":390},
+  {"nombre":"Hotel Paraíso Huasteco","region":"Huasteca","municipio":"Tamasopo","precio":410},
+  {"nombre":"Hotel Real de Rioverde","region":"Media","municipio":"Rioverde","precio":410},
+  {"nombre":"Hotel Filisola","region":"Centro","municipio":"San Luis Potosí","precio":430},
+  {"nombre":"Cabañas Sierra de Álvarez","region":"Centro","municipio":"Zaragoza","precio":450},
+  {"nombre":"Cabañas Los Peroles","region":"Media","municipio":"Rioverde","precio":460},
+  {"nombre":"Cabañas El Naranjo","region":"Huasteca","municipio":"El Naranjo","precio":470},
+  {"nombre":"Hotel María Cristina","region":"Centro","municipio":"San Luis Potosí","precio":480},
+  {"nombre":"Posada Real de Catorce","region":"Altiplano","municipio":"Real de Catorce","precio":510},
+  {"nombre":"Hotel Real de Valles","region":"Huasteca","municipio":"Ciudad Valles","precio":520},
+  {"nombre":"Mesón de la Abundancia","region":"Altiplano","municipio":"Real de Catorce","precio":540},
+  {"nombre":"Hotel Panorama","region":"Centro","municipio":"San Luis Potosí","precio":650},
+  {"nombre":"Hotel Quinta Mar","region":"Huasteca","municipio":"Ciudad Valles","precio":680}
+];
+const RESTAURANTES = [
+  {"nombre":"Mercado Hidalgo","region":"Centro","municipio":"San Luis Potosí","precio":100},
+  {"nombre":"Mercado Cristóbal Colón","region":"Media","municipio":"Rioverde","precio":105},
+  {"nombre":"Mercado Arista","region":"Altiplano","municipio":"Matehuala","precio":105},
+  {"nombre":"Cocina El Zacahuil","region":"Huasteca","municipio":"Ciudad Valles","precio":110},
+  {"nombre":"Gorditas Doña Mary","region":"Centro","municipio":"Santa María del Río","precio":115},
+  {"nombre":"Los Nogales Café","region":"Altiplano","municipio":"Matehuala","precio":135},
+  {"nombre":"Las Jaras","region":"Media","municipio":"Rioverde","precio":140},
+  {"nombre":"La Parroquia Potosina","region":"Centro","municipio":"San Luis Potosí","precio":145},
+  {"nombre":"Restaurant La Huasteca","region":"Huasteca","municipio":"Tamasopo","precio":145},
+  {"nombre":"Restaurant Matehuala","region":"Altiplano","municipio":"Matehuala","precio":145},
+  {"nombre":"La Casa de Piedra","region":"Media","municipio":"Rioverde","precio":150},
+  {"nombre":"Los Cayucos de Xilitla","region":"Huasteca","municipio":"Xilitla","precio":155},
+  {"nombre":"El Loro Huasteco","region":"Centro","municipio":"San Luis Potosí","precio":160},
+  {"nombre":"Restaurant El Mezquite","region":"Altiplano","municipio":"Matehuala","precio":160},
+  {"nombre":"Rincón Huasteco","region":"Centro","municipio":"San Luis Potosí","precio":165},
+  {"nombre":"Restaurante Las Cazuelas","region":"Media","municipio":"Rioverde","precio":165},
+  {"nombre":"Frikk Factory","region":"Media","municipio":"Rioverde","precio":175},
+  {"nombre":"Las Yakas","region":"Huasteca","municipio":"Aquismón","precio":185},
+  {"nombre":"Mesón de los Mineros","region":"Altiplano","municipio":"Real de Catorce","precio":185},
+  {"nombre":"La Posada del Virrey","region":"Centro","municipio":"San Luis Potosí","precio":190},
+  {"nombre":"Mariscos El Río","region":"Huasteca","municipio":"Ciudad Valles","precio":195}
+];
+const LUGARES = [
+  {"nombre":"Centro Histórico y Plaza de Armas","region":"Centro","municipio":"San Luis Potosí","precio":0},
+  {"nombre":"Parque Tangamanga","region":"Centro","municipio":"San Luis Potosí","precio":0},
+  {"nombre":"Plaza y Mirador de Xilitla","region":"Huasteca","municipio":"Xilitla","precio":0},
+  {"nombre":"Parque Vicente Guerrero","region":"Altiplano","municipio":"Matehuala","precio":0},
+  {"nombre":"Museo El Colibrí","region":"Media","municipio":"Rioverde","precio":30},
+  {"nombre":"Museo Federico Silva / Máscara","region":"Centro","municipio":"San Luis Potosí","precio":40},
+  {"nombre":"Museo Laberinto","region":"Centro","municipio":"San Luis Potosí","precio":75},
+  {"nombre":"Taller del Rebozo y Lourdes","region":"Centro","municipio":"Santa María del Río","precio":90},
+  {"nombre":"Sótano de las Golondrinas","region":"Huasteca","municipio":"Aquismón","precio":100},
+  {"nombre":"Manantial Los Peroles","region":"Media","municipio":"Rioverde","precio":100},
+  {"nombre":"Túnel de Ogarrio y Pueblo Fantasma","region":"Altiplano","municipio":"Real de Catorce","precio":100},
+  {"nombre":"Laguna de la Media Luna","region":"Media","municipio":"Rioverde","precio":120},
+  {"nombre":"Cerro del Quemado","region":"Altiplano","municipio":"Real de Catorce","precio":130},
+  {"nombre":"Grutas de la Catedral","region":"Media","municipio":"Rioverde","precio":140},
+  {"nombre":"Cascadas de Tamasopo","region":"Huasteca","municipio":"Tamasopo","precio":150},
+  {"nombre":"Jardín Edward James (Las Pozas)","region":"Huasteca","municipio":"Xilitla","precio":160},
+  {"nombre":"Paseo en Willy por el Desierto","region":"Altiplano","municipio":"Real de Catorce","precio":200},
+  {"nombre":"Cascada de Tamul (panga)","region":"Huasteca","municipio":"Aquismón","precio":220}
+];
+
+function evaluarEstado(total, presupuesto) {
+  if (presupuesto <= 0) {
+    if (total === 0) return { texto: "✔ Sí te alcanza", clase: "si" };
+    return { texto: "✖ No te alcanza", clase: "no" };
+  }
+  if (total <= presupuesto * 0.6) {
+    return { texto: "✔ Sí te alcanza", clase: "si" };
+  }
+  if (total <= presupuesto) {
+    return { texto: "~ Te alcanza más o menos", clase: "medio" };
+  }
+  return { texto: "✖ No te alcanza", clase: "no" };
+}
+
+function renderCategoria(titulo, lista, personas, presupuesto, region) {
+  const filtrados = lista.filter(function(item) {
+    return region === "Todas" || item.region === region;
+  });
+
+  const ordenados = filtrados
+    .map(function(item) {
+      const total = item.precio * personas;
+      return {
+        nombre: item.nombre,
+        region: item.region,
+        municipio: item.municipio,
+        precio: item.precio,
+        total: total,
+        estado: evaluarEstado(total, presupuesto)
+      };
+    })
+    .sort(function(a, b) { return a.total - b.total; });
+
+  let html = '<div class="sec-titulo">' + titulo + ' (' + ordenados.length + ')</div>';
+  if (ordenados.length === 0) {
+    html += '<p>No hay opciones registradas en esta región.</p>';
+    return html;
+  }
+
+  for (let i = 0; i < ordenados.length; i++) {
+    const op = ordenados[i];
+    html += ''
+      + '<div class="tarjeta ' + op.estado.clase + '">'
+      +   '<div>'
+      +     '<div class="titulo-op">' + op.nombre + ' <span class="meta-op">(' + op.region + ' - ' + op.municipio + ')</span></div>'
+      +     '<div class="precio-op">Total grupo: <b>$' + op.total.toLocaleString() + ' MXN</b> ($' + op.precio + ' c/u)</div>'
+      +   '</div>'
+      +   '<span class="badge ' + op.estado.clase + '">' + op.estado.texto + '</span>'
+      + '</div>';
+  }
+  return html;
+}
+
+function calcular() {
+  const personas = Math.max(1, parseInt(document.getElementById("personas").value, 10) || 1);
+  const presupuesto = Math.max(0, parseFloat(document.getElementById("presupuesto").value) || 0);
+  const region = document.getElementById("region").value;
+  const porPersona = (presupuesto / personas).toFixed(2);
+
+  document.getElementById("resumen").innerHTML =
+    '<b>Resumen:</b> ' + personas + ' persona(s) con <b>$' + presupuesto.toLocaleString() + ' MXN</b> ($' + porPersona + ' por persona) · Región: <b>' + region + '</b>';
+
+  let html = "";
+  html += renderCategoria("🏨 Hoteles y alojamientos", HOTELES, personas, presupuesto, region);
+  html += renderCategoria("🍽️ Restaurantes y comida", RESTAURANTES, personas, presupuesto, region);
+  html += renderCategoria("🗺️ Actividades y lugares para visitar", LUGARES, personas, presupuesto, region);
+
+  document.getElementById("salida").innerHTML = html;
+}
+
+calcular();
+</script>
+</body>
+</html>

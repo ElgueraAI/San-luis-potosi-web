@@ -22,6 +22,18 @@ const rooms = context2022.figures.find((f) => f.key === 'hotel_rooms_state');
     <ul class="lo__stats">{byRegion.map((r) => <li data-region={r.id}><b>{r.n}</b> {r.l}</li>)}</ul>
   </PageHeader>
 
+  <section class="lo__calculator" data-ground="light" data-tone="utility" aria-labelledby="lo-calculator-title">
+    <div class="wrap">
+      <div class="lo__calculator-card">
+        <div>
+          <h2 id="lo-calculator-title">Calculadora de precios de hoteles</h2>
+          <p>¿Cuánto podría costar tu viaje por San Luis Potosí? Elige una región e indica cuántas personas viajan y cuánto quieren gastar. Compara costos orientativos de hospedaje, comida y lugares para visitar.</p>
+        </div>
+        <a class="lo__calculator-link" href={href('lodgingCalculator')}>Calcula el presupuesto de tu viaje <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="psec psec--tight" data-ground="light" data-tone="utility" aria-labelledby="lo-t">
     <div class="wrap">
       <h2 id="lo-t" class="visually-hidden">Directorio de hospedaje</h2>
@@ -35,4 +47,32 @@ const rooms = context2022.figures.find((f) => f.key === 'hotel_rooms_state');
   .lo__stats { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: var(--sc-3); font-size: 0.9rem; }
   .lo__stats b { font: 600 1.6rem/1 var(--sc-font-display); color: var(--slp-region-ui); margin-right: 0.3rem; }
   .lo__ctx { margin-top: var(--sc-6); }
+  .lo__calculator { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .lo__calculator-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    border: 1px solid var(--sc-hairline-strong);
+    border-radius: 0.7rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--sc-surface);
+  }
+  .lo__calculator-card h2 {
+    margin-bottom: 0.5rem;
+    font: 600 clamp(1.8rem, 3vw, 2.65rem)/1 var(--sc-font-display);
+  }
+  .lo__calculator-card p { max-width: 58ch; }
+  .lo__calculator-link {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border-radius: 0.35rem;
+    background: #223d33;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .lo__calculator-link:hover { background: #32574a; color: #fff; }
+  .lo__calculator-link:focus-visible { outline: 2px solid #223d33; outline-offset: 3px; }
 </style>

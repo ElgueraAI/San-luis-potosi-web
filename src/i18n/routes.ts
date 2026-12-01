@@ -28,6 +28,7 @@ const paths = {
   archaeologySite: { es: '/arqueologia/{slug}/', en: '/en/archaeology/{slug}/' },
   museums: { es: '/museos/', en: '/en/museums/' },
   lodging: { es: '/hospedaje/', en: '/en/lodging/' },
+  lodgingCalculator: { es: '/hospedaje/calculadora/', en: '/en/lodging/calculator/' },
   food: { es: '/gastronomia/', en: '/en/food/' },
   search: { es: '/buscar/', en: '/en/search/' },
   about: { es: '/acerca/', en: '/en/about/' },
