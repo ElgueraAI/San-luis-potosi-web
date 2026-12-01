@@ -13,6 +13,13 @@ export function mediaRecord(id: string | null | undefined): MediaRecord | null {
   return (id && records[id]) || null;
 }
 
+export function mediaLabel(id: string | null | undefined): string | null {
+  const record = mediaRecord(id);
+  if (record?.role === 'vista-satelital') return 'Vista satelital · 2016';
+  if (record?.role === 'sitio-del-destino') return record.subject;
+  return null;
+}
+
 export function mediaImage(id: string | null | undefined): ImageMetadata | null {
   const rec = mediaRecord(id);
   if (!rec) return null;
@@ -108,6 +115,19 @@ const ALT: Record<string, string> = {
   'wc-72476440': 'Fachada de la Parroquia de la Purísima Concepción en Ciudad del Maíz',
   'wc-32612423': 'Estalactitas iluminadas en las Grutas de la Catedral',
   'wc-32612408': 'Columnas de roca calcárea en las Grutas de la Catedral',
+  'wc-38581320': 'Muros de piedra y ruinas del Pueblo Fantasma en la ladera de Real de Catorce',
+  'wc-203913627': 'Caja del Agua de cantera en el Paseo Colón',
+  'wc-76929604': 'Puesto de chiles, semillas y especias en el Mercado República',
+  'wc-21182433': 'Capilla de San Pedro y patio de la Hacienda de Gogorrón',
+  'wc-21466658': 'Campanas y espadaña del antiguo convento de San Agustín de Xilitla',
+  'wc-56134162': 'Jardines y andador de una plaza en el centro de Ciudad Valles',
+  'wc-49443884': 'Jardín y templo en la cabecera de Ahualulco',
+  'wc-12257947': 'Vivienda tradicional tének de Coyol Ja rodeada de vegetación',
+  'wc-52687877': 'Fachada de cantera del templo del Refugio en Rayón',
+  'wc-73219008': 'Fachada blanca del templo de San Antonio de Padua en Soledad de Graciano Sánchez',
+  'wc-54111518': 'Ayuntamiento y plaza de Tamazunchale en 2010',
+  'wc-98037872': 'Parroquia de Santa Catarina iluminada de noche en Axtla de Terrazas',
+  'eox-salinas-2016': 'Vista satelital de la localidad de Salinas de Hidalgo entre lagunas salinas y parcelas',
 };
 
 export function altFor(id: string | null | undefined): string {

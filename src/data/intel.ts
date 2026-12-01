@@ -15,7 +15,7 @@ import type { RawEntity, RawSeasonRecord } from '@/lib/intel/normalize';
 import type { RawMunicipality } from '@/lib/intel/features';
 import { attractionsAll, archaeology, museums, venues, recreation, eventsAll, municipalities, events } from './portal';
 import { getDestination, seasonRecords, climate, sources as sourceRegistry, sourceLabel, sourceUrl } from './research';
-import { thumbUrl } from '@/lib/media';
+import { mediaLabel, thumbUrl } from '@/lib/media';
 import { destHref, eventHref } from '@/i18n/routes';
 import destIndex from '../../research/destinations/index.json';
 
@@ -57,7 +57,11 @@ export const intelClimate: IntelDataset['climate'] = Object.fromEntries(
 
 /** The dataset the client loads (thumbnails resolved, so it is async). */
 export async function intelDataset(): Promise<IntelDataset> {
-  const places = await Promise.all(intelPlaces.map(async (p) => ({ ...p, image: p.image ? await thumbUrl(p.image, 640) : null })));
+  const places = await Promise.all(intelPlaces.map(async (p) => ({
+    ...p,
+    image: p.image ? await thumbUrl(p.image, 640) : null,
+    imageLabel: mediaLabel(p.image) ?? undefined,
+  })));
   const ids = [...new Set(places.flatMap((p) => [...p.source_ids, ...(p.season_source ? [p.season_source] : [])]))];
   const sources = Object.fromEntries(ids.map((id) => [id, { name: sourceLabel(id), url: sourceUrl(id) }]));
   return { generated: new Date().toISOString().slice(0, 10), places, municipalities: intelMunicipalities, events: intelEvents, climate: intelClimate, sources };

@@ -96,6 +96,7 @@
 
 /* ---- recommendation presentation: stable photo frames and explicit scores ---- */
 .rk__media { position: relative; min-width: 0; }
+.rk__image-label { position: absolute; right: .6rem; bottom: .6rem; padding: .28rem .45rem; border-radius: var(--sc-r-sm); background: rgb(15 22 20 / .88); color: var(--slp-ivory); font: 700 .66rem/1.2 var(--sc-font-text); }
 .rk__rank { position: absolute; left: 0.6rem; top: 0.6rem; padding: 0.3rem 0.5rem; border-radius: var(--sc-r-sm); background: rgb(15 22 20 / 0.82); color: var(--slp-ivory); font: 700 0.66rem/1 var(--sc-font-text); letter-spacing: 0.12em; }
 .rk__aff { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; }
 .rk__band { font: 700 0.68rem/1.2 var(--sc-font-text); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--slp-forest); color: var(--slp-ivory); }

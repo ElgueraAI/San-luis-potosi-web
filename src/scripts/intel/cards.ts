@@ -90,7 +90,7 @@ export function recommendationCard(r: Recommendation, ds: Pick<IntelDataset, 'so
   const tags = contextTags(r);
   const season = seasonChip(r);
   const media = opt.compact ? '' : `<div class="rk__media">${p.image
-    ? `<img class="rk__img" src="${esc(p.image)}" alt="" width="640" height="480" loading="lazy" decoding="async">`
+    ? `<img class="rk__img" src="${esc(p.image)}" alt="" width="640" height="480" loading="lazy" decoding="async">${p.imageLabel ? `<span class="rk__image-label">${esc(p.imageLabel)}</span>` : ''}`
     : `<span class="rk__ph" aria-hidden="true"><span>${esc(p.label)} · sin fotografía verificada</span></span>`}${opt.rank ? `<span class="rk__rank" aria-hidden="true">${String(opt.rank).padStart(2, '0')}</span>` : ''}</div>`;
   return `<li class="rk${opt.compact ? ' rk--compact' : ''}" data-region="${p.region ?? ''}" data-reco="${esc(p.id)}" data-score="${r.score}" data-rank="${opt.rank ?? 0}" data-surface="${esc(opt.surface)}">
     ${media}

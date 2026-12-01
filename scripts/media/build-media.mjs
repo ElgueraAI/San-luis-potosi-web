@@ -3,6 +3,7 @@
 //   node scripts/media/build-media.mjs            # derive from local files only
 //   node scripts/media/build-media.mjs --fetch    # also fetch missing large renditions
 //   node scripts/media/build-media.mjs --fetch --only=wc-1,wc-2   # fetch only these (targeted)
+//   node scripts/media/build-media.mjs --update --only=wc-1,wc-2  # rebuild only these records and files
 //
 // Rules (research/media-registry is the authority, nothing here re-decides them):
 //   - Only assets with an attribution record (attributions.json, status OK) are
@@ -28,6 +29,8 @@ const readJson = (p) => JSON.parse(fs.readFileSync(R(p), 'utf8'));
 
 const FETCH = process.argv.includes('--fetch');
 const ONLY = new Set((process.argv.find((a) => a.startsWith('--only=')) ?? '').slice(7).split(',').filter(Boolean));
+const UPDATE = process.argv.includes('--update');
+if (UPDATE && !ONLY.size) throw new Error('--update requires --only with at least one asset ID.');
 const OUT_DIR = R('src/assets/media');
 const FETCH_DIR = R('media-source/fetched');
 const DATA_OUT = R('src/data/generated/media.json');
@@ -55,6 +58,7 @@ const MAX_EDGE = (id) => (HERO.has(id) ? 2560 : 2000);
 
 function localOriginal(id) {
   const dir = R('research/raw/media-originals');
+  if (!fs.existsSync(dir)) return null;
   const f = fs.readdirSync(dir).find((n) => n.split('.')[0] === id);
   return f ? path.join(dir, f) : null;
 }
@@ -104,9 +108,11 @@ const eligible = attributions.filter((a) => {
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.mkdirSync(path.dirname(DATA_OUT), { recursive: true });
 
-const records = {};
+const records = UPDATE ? readJson('src/data/generated/media.json').assets : {};
+const planned = UPDATE ? eligible.filter((a) => ONLY.has(a.asset_id)) : eligible;
+if (UPDATE && planned.length !== ONLY.size) throw new Error('Each requested asset needs a reviewed attribution.');
 let nFetched = 0;
-for (const a of eligible) {
+for (const a of planned) {
   const r = reviewed[a.asset_id];
   let src = localOriginal(a.asset_id);
   let tier = 'original';
@@ -119,7 +125,11 @@ for (const a of eligible) {
     await sleep(1500);
   }
   if (!src) { src = reviewThumb(a.asset_id); tier = 'review-thumb'; }
-  if (!src) { console.warn(`skip ${a.asset_id}: no local file`); continue; }
+  if (!src) {
+    if (UPDATE) throw new Error(`Missing local source for ${a.asset_id}`);
+    console.warn(`skip ${a.asset_id}: no local file`);
+    continue;
+  }
 
   const out = path.join(OUT_DIR, `${a.asset_id}.webp`);
   const max = MAX_EDGE(a.asset_id);

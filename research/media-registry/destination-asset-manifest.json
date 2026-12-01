@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-05",
+ "generated": "2026-12-01",
  "route": "/destinos/[slug]",
  "model": {
   "hero_desktop": "16:9 / 21:9, ≥1920 px wide",
@@ -15,8 +15,8 @@
  },
  "counts": {
   "READY": 4,
-  "PARTIAL": 37,
-  "NEEDS_MANUAL_ASSET": 22
+  "PARTIAL": 44,
+  "NEEDS_MANUAL_ASSET": 15
  },
  "destinations": {
   "A01": {
@@ -102,12 +102,12 @@
    "region": "altiplano",
    "priority": "A",
    "slots": {
-    "hero_desktop": null,
+    "hero_desktop": "wc-38581320",
     "hero_mobile": null,
     "gallery_landscape": [],
     "gallery_vertical": [],
     "detail": null,
-    "card": null,
+    "card": "wc-38581320",
     "map_preview": {
      "type": "generated",
      "from": "maplibre-places.geojson",
@@ -117,8 +117,8 @@
     "experience": null,
     "nearby_destination": null
    },
-   "core_filled": "0/4 (hero, mobile, detail, card)",
-   "status": "NEEDS_MANUAL_ASSET"
+   "core_filled": "2/4 (hero, mobile, detail, card)",
+   "status": "PARTIAL"
   },
   "A04": {
    "place_id": "A04",
@@ -431,12 +431,12 @@
    "region": "altiplano",
    "priority": "B",
    "slots": {
-    "hero_desktop": null,
+    "hero_desktop": "eox-salinas-2016",
     "hero_mobile": null,
     "gallery_landscape": [],
     "gallery_vertical": [],
     "detail": null,
-    "card": null,
+    "card": "eox-salinas-2016",
     "map_preview": {
      "type": "generated",
      "from": "maplibre-places.geojson",
@@ -455,8 +455,8 @@
      }
     ]
    },
-   "core_filled": "0/4 (hero, mobile, detail, card)",
-   "status": "NEEDS_MANUAL_ASSET"
+   "core_filled": "2/4 (hero, mobile, detail, card)",
+   "status": "PARTIAL"
   },
   "A14": {
    "place_id": "A14",
@@ -717,12 +717,12 @@
    "region": "centro",
    "priority": "B",
    "slots": {
-    "hero_desktop": null,
+    "hero_desktop": "wc-203913627",
     "hero_mobile": null,
     "gallery_landscape": [],
     "gallery_vertical": [],
     "detail": null,
-    "card": null,
+    "card": "wc-203913627",
     "map_preview": {
      "type": "generated",
      "from": "maplibre-places.geojson",
@@ -741,8 +741,8 @@
      }
     ]
    },
-   "core_filled": "0/4 (hero, mobile, detail, card)",
-   "status": "NEEDS_MANUAL_ASSET"
+   "core_filled": "2/4 (hero, mobile, detail, card)",
+   "status": "PARTIAL"
   },
   "C07": {
    "place_id": "C07",
@@ -824,12 +824,12 @@
    "region": "centro",
    "priority": "B",
    "slots": {
-    "hero_desktop": null,
+    "hero_desktop": "wc-76929604",
     "hero_mobile": null,
     "gallery_landscape": [],
     "gallery_vertical": [],
     "detail": null,
-    "card": null,
+    "card": "wc-76929604",
     "map_preview": {
      "type": "generated",
      "from": "maplibre-places.geojson",
@@ -850,8 +850,8 @@
      }
     ]
    },
-   "core_filled": "0/4 (hero, mobile, detail, card)",
-   "status": "NEEDS_MANUAL_ASSET"
+   "core_filled": "2/4 (hero, mobile, detail, card)",
+   "status": "PARTIAL"
   },
   "C10": {
    "place_id": "C10",
@@ -1021,12 +1021,12 @@
    "region": "centro",
    "priority": "B",
    "slots": {
-    "hero_desktop": null,
+    "hero_desktop": "wc-21182433",
     "hero_mobile": null,
     "gallery_landscape": [],
     "gallery_vertical": [],
     "detail": null,
-    "card": null,
+    "card": "wc-21182433",
     "map_preview": {
      "type": "generated",
      "from": "maplibre-places.geojson",
@@ -1045,8 +1045,8 @@
      }
     ]
    },
-   "core_filled": "0/4 (hero, mobile, detail, card)",
-   "status": "NEEDS_MANUAL_ASSET"
+   "core_filled": "2/4 (hero, mobile, detail, card)",
+   "status": "PARTIAL"
   },
   "M01": {
    "place_id": "M01",
@@ -1821,12 +1821,12 @@
    "region": "huasteca",
    "priority": "B",
    "slots": {
-    "hero_desktop": null,
+    "hero_desktop": "wc-21466658",
     "hero_mobile": null,
     "gallery_landscape": [],
     "gallery_vertical": [],
     "detail": null,
-    "card": null,
+    "card": "wc-21466658",
     "map_preview": {
      "type": "generated",
      "from": "maplibre-places.geojson",
@@ -1836,8 +1836,8 @@
     "experience": null,
     "nearby_destination": null
    },
-   "core_filled": "0/4 (hero, mobile, detail, card)",
-   "status": "NEEDS_MANUAL_ASSET"
+   "core_filled": "2/4 (hero, mobile, detail, card)",
+   "status": "PARTIAL"
   },
   "H10": {
    "place_id": "H10",
@@ -2114,12 +2114,12 @@
    "region": "huasteca",
    "priority": "B",
    "slots": {
-    "hero_desktop": null,
+    "hero_desktop": "wc-56134162",
     "hero_mobile": null,
     "gallery_landscape": [],
     "gallery_vertical": [],
     "detail": null,
-    "card": null,
+    "card": "wc-56134162",
     "map_preview": {
      "type": "generated",
      "from": "maplibre-places.geojson",
@@ -2138,8 +2138,8 @@
      }
     ]
    },
-   "core_filled": "0/4 (hero, mobile, detail, card)",
-   "status": "NEEDS_MANUAL_ASSET"
+   "core_filled": "2/4 (hero, mobile, detail, card)",
+   "status": "PARTIAL"
   },
   "H18": {
    "place_id": "H18",

@@ -14,6 +14,7 @@
  */
 import { destinations, getDestination, hasMedia, type Destination, type RegionId } from './research';
 import { municipalDestinations, sameMunicipality, validMunicipalityKey } from '../lib/municipality';
+import municipalityManifest from '../../research/media-registry/municipality-asset-manifest.json';
 
 export type Contact = { address?: string | null; phone?: string | null; responsible?: string | null } | null;
 export type Entity = {
@@ -81,7 +82,8 @@ export type MuniView = {
 };
 export function muniView(m: Entity): MuniView {
   const ds = municipalDestinations(destinations, attractionsAll, m.id);
-  const image = ds.map((d) => d.media.hero ?? d.media.card).find(hasMedia) ?? null;
+  const photo = (municipalityManifest.municipalities as Record<string, string>)[m.id];
+  const image = [photo, ...ds.map((d) => d.media.hero ?? d.media.card)].find(hasMedia) ?? null;
   // official listings first, then registry rows; alphabetical inside each group (no ranking)
   const byOfficial = (a: Entity, b: Entity) => Number(!!b.official_directory) - Number(!!a.official_directory) || a.canonical_name.localeCompare(b.canonical_name, 'es');
   return {

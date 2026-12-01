@@ -71,6 +71,7 @@ export interface IntelPlace {
   description: string | null;
   url: string | null;
   image: string | null;
+  imageLabel?: string;
   official_url: string | null;
   source_ids: string[];
   /** Best source class behind the record. */

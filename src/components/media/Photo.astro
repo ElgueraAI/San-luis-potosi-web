@@ -5,7 +5,7 @@
  * derivative below 760px. If the id is not in the production set, renders a
  * ManualAsset placeholder instead, so a missing file never breaks a layout.
  */
-import { mediaImage, altFor, variants } from '@/lib/media';
+import { mediaImage, altFor, mediaLabel, variants } from '@/lib/media';
 import ManualAsset from './ManualAsset.astro';
 
 interface Props {
@@ -35,6 +35,7 @@ const {
 const img = mediaImage(id);
 const mImg = mediaImage(mobile);
 const text = alt ?? altFor(id);
+const label = mediaLabel(id);
 const d = img ? await variants(img, widths) : null;
 const m = mImg ? await variants(mImg, mobileWidths) : null;
 const style = [
@@ -44,20 +45,23 @@ const style = [
 ].filter(Boolean).join(';');
 ---
 {d ? (
-  <picture class:list={['photo', { 'photo--fill': fill }, cls]} style={style}>
-    {m && <source media="(max-width: 760px)" srcset={m.srcset} sizes={sizes} width={m.width} height={m.height} />}
-    <img
-      src={d.src}
-      srcset={d.srcset}
-      sizes={sizes}
-      width={d.width}
-      height={d.height}
-      alt={text}
-      loading={eager ? 'eager' : 'lazy'}
-      fetchpriority={eager ? 'high' : 'auto'}
-      decoding={eager ? 'sync' : 'async'}
-    />
-  </picture>
+  <span class:list={['photo', { 'photo--fill': fill }, cls]} style={style}>
+    <picture>
+      {m && <source media="(max-width: 760px)" srcset={m.srcset} sizes={sizes} width={m.width} height={m.height} />}
+      <img
+        src={d.src}
+        srcset={d.srcset}
+        sizes={sizes}
+        width={d.width}
+        height={d.height}
+        alt={text}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        decoding={eager ? 'sync' : 'async'}
+      />
+    </picture>
+    {label && <span class="photo__label">{label}</span>}
+  </span>
 ) : (
   <ManualAsset
     class={cls}
@@ -76,6 +80,10 @@ const style = [
     overflow: hidden;
     background: var(--slp-ph, #2c2a25);
   }
+  .photo picture {
+    display: block;
+    height: 100%;
+  }
   .photo img {
     display: block;
     width: 100%;
@@ -86,6 +94,16 @@ const style = [
   .photo--fill {
     position: absolute;
     inset: 0;
+  }
+  .photo__label {
+    position: absolute;
+    right: .6rem;
+    bottom: .6rem;
+    padding: .28rem .45rem;
+    border-radius: var(--sc-r-sm);
+    background: rgb(15 22 20 / .88);
+    color: var(--slp-ivory);
+    font: 700 .66rem/1.2 var(--sc-font-text);
   }
   @media (max-width: 760px) {
     .photo img { object-position: var(--focal-m); }
